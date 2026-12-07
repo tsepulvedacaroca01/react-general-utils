@@ -1,0 +1,133 @@
+name: Publish Packages & Release Tarballs
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to create or update (e.g. v0.2.0). Defaults to v<root version>.'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.28.6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@tsepulvedacaroca01'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Verify package exports
+        run: node scripts/verify-exports.mjs --built
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Configure GitHub Packages auth
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '@tsepulvedacaroca01:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=%s\n' "$NODE_AUTH_TOKEN" > ~/.npmrc
+
+      - name: Channel A — Publish packages to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for pkg_json in packages/*/package.json; do
+            is_private=$(node -p "Boolean(require('./' + process.argv[1]).private)" "$pkg_json")
+            if [ "$is_private" = "true" ]; then
+              echo "Skipping private package: $pkg_json"
+              continue
+            fi
+
+            pkg_name=$(node -p "require('./' + process.argv[1]).name" "$pkg_json")
+            pkg_version=$(node -p "require('./' + process.argv[1]).version" "$pkg_json")
+
+            if pnpm view "${pkg_name}@${pkg_version}" version --registry=https://npm.pkg.github.com >/dev/null 2>&1; then
+              echo "Already published on GitHub Packages: ${pkg_name}@${pkg_version} (skipping)"
+            else
+              echo "Publishing ${pkg_name}@${pkg_version} to GitHub Packages..."
+              pnpm --filter "$pkg_name" publish --access public --no-git-checks
+            fi
+          done
+
+      - name: Channel B — Pack deterministic release tarballs
+        run: |
+          set -euo pipefail
+          rm -rf release-tarballs
+          mkdir -p release-tarballs
+
+          for pkg_json in packages/*/package.json; do
+            is_private=$(node -p "Boolean(require('./' + process.argv[1]).private)" "$pkg_json")
+            if [ "$is_private" = "true" ]; then
+              continue
+            fi
+
+            pkg_name=$(node -p "require('./' + process.argv[1]).name" "$pkg_json")
+            pkg_version=$(node -p "require('./' + process.argv[1]).version" "$pkg_json")
+            short_name="${pkg_name##*/}"
+
+            tmp_dir=$(mktemp -d)
+            pnpm --filter "$pkg_name" pack --pack-destination "$tmp_dir"
+            packed_file=$(find "$tmp_dir" -maxdepth 1 -name '*.tgz' | head -n 1)
+            target_file="release-tarballs/${short_name}-${pkg_version}.tgz"
+            mv "$packed_file" "$target_file"
+            rmdir "$tmp_dir"
+            echo "Packed ${target_file}"
+          done
+
+          ls -lh release-tarballs/
+
+      - name: Channel B — Create or update public GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          elif [ "${GITHUB_REF_TYPE:-}" = "tag" ]; then
+            TAG="$GITHUB_REF_NAME"
+          else
+            ROOT_VERSION=$(node -p "require('./package.json').version")
+            TAG="v${ROOT_VERSION}"
+          fi
+
+          echo "Target release tag: ${TAG}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release ${TAG} already exists; uploading updated tarballs..."
+            gh release upload "$TAG" release-tarballs/*.tgz --clobber
+          else
+            echo "Creating release ${TAG}..."
+            gh release create "$TAG" release-tarballs/*.tgz \
+              --title "$TAG" \
+              --generate-notes
+          fi

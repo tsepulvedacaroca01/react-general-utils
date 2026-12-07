@@ -1,0 +1,220 @@
+{
+  "name": "@tsepulvedacaroca01/document-viewers",
+  "version": "0.1.0",
+  "description": "Lazy-loaded, SSR-safe React + Material UI v9 document previewers for PDF, DOCX, XLSX/CSV, images, and plain text.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tsepulvedacaroca01/react-general-utils.git",
+    "directory": "packages/document-viewers"
+  },
+  "exports": {
+    "./document-viewer/DocumentViewer": {
+      "types": "./dist/document-viewer/DocumentViewer.d.ts",
+      "import": "./dist/document-viewer/DocumentViewer.js",
+      "require": "./dist/document-viewer/DocumentViewer.cjs"
+    },
+    "./document-viewer/ViewerErrorBoundary": {
+      "types": "./dist/document-viewer/ViewerErrorBoundary.d.ts",
+      "import": "./dist/document-viewer/ViewerErrorBoundary.js",
+      "require": "./dist/document-viewer/ViewerErrorBoundary.cjs"
+    },
+    "./document-viewer/ViewerErrorState": {
+      "types": "./dist/document-viewer/ViewerErrorState.d.ts",
+      "import": "./dist/document-viewer/ViewerErrorState.js",
+      "require": "./dist/document-viewer/ViewerErrorState.cjs"
+    },
+    "./document-viewer/ViewerFrame": {
+      "types": "./dist/document-viewer/ViewerFrame.d.ts",
+      "import": "./dist/document-viewer/ViewerFrame.js",
+      "require": "./dist/document-viewer/ViewerFrame.cjs"
+    },
+    "./document-viewer/ViewerLoadingState": {
+      "types": "./dist/document-viewer/ViewerLoadingState.d.ts",
+      "import": "./dist/document-viewer/ViewerLoadingState.js",
+      "require": "./dist/document-viewer/ViewerLoadingState.cjs"
+    },
+    "./document-viewer/ViewerSearchBar": {
+      "types": "./dist/document-viewer/ViewerSearchBar.d.ts",
+      "import": "./dist/document-viewer/ViewerSearchBar.js",
+      "require": "./dist/document-viewer/ViewerSearchBar.cjs"
+    },
+    "./document-viewer/describeFileError": {
+      "types": "./dist/document-viewer/describeFileError.d.ts",
+      "import": "./dist/document-viewer/describeFileError.js",
+      "require": "./dist/document-viewer/describeFileError.cjs"
+    },
+    "./document-viewer/fetchWithProgress": {
+      "types": "./dist/document-viewer/fetchWithProgress.d.ts",
+      "import": "./dist/document-viewer/fetchWithProgress.js",
+      "require": "./dist/document-viewer/fetchWithProgress.cjs"
+    },
+    "./document-viewer/fileIssues": {
+      "types": "./dist/document-viewer/fileIssues.d.ts",
+      "import": "./dist/document-viewer/fileIssues.js",
+      "require": "./dist/document-viewer/fileIssues.cjs"
+    },
+    "./document-viewer/getFileExtension": {
+      "types": "./dist/document-viewer/getFileExtension.d.ts",
+      "import": "./dist/document-viewer/getFileExtension.js",
+      "require": "./dist/document-viewer/getFileExtension.cjs"
+    },
+    "./document-viewer/nextPaint": {
+      "types": "./dist/document-viewer/nextPaint.d.ts",
+      "import": "./dist/document-viewer/nextPaint.js",
+      "require": "./dist/document-viewer/nextPaint.cjs"
+    },
+    "./document-viewer/previewKind": {
+      "types": "./dist/document-viewer/previewKind.d.ts",
+      "import": "./dist/document-viewer/previewKind.js",
+      "require": "./dist/document-viewer/previewKind.cjs"
+    },
+    "./document-viewer/useDomTextSearch": {
+      "types": "./dist/document-viewer/useDomTextSearch.d.ts",
+      "import": "./dist/document-viewer/useDomTextSearch.js",
+      "require": "./dist/document-viewer/useDomTextSearch.cjs"
+    },
+    "./document-viewer/useFileDownload": {
+      "types": "./dist/document-viewer/useFileDownload.d.ts",
+      "import": "./dist/document-viewer/useFileDownload.js",
+      "require": "./dist/document-viewer/useFileDownload.cjs"
+    },
+    "./document-viewer/viewerKinds": {
+      "types": "./dist/document-viewer/viewerKinds.d.ts",
+      "import": "./dist/document-viewer/viewerKinds.js",
+      "require": "./dist/document-viewer/viewerKinds.cjs"
+    },
+    "./pdf-viewer/PDFViewer": {
+      "types": "./dist/pdf-viewer/PDFViewer.d.ts",
+      "import": "./dist/pdf-viewer/PDFViewer.js",
+      "require": "./dist/pdf-viewer/PDFViewer.cjs"
+    },
+    "./pdf-viewer/LazyPage": {
+      "types": "./dist/pdf-viewer/LazyPage.d.ts",
+      "import": "./dist/pdf-viewer/LazyPage.js",
+      "require": "./dist/pdf-viewer/LazyPage.cjs"
+    },
+    "./pdf-viewer/PdfOutline": {
+      "types": "./dist/pdf-viewer/PdfOutline.d.ts",
+      "import": "./dist/pdf-viewer/PdfOutline.js",
+      "require": "./dist/pdf-viewer/PdfOutline.cjs"
+    },
+    "./pdf-viewer/PdfToolbar": {
+      "types": "./dist/pdf-viewer/PdfToolbar.d.ts",
+      "import": "./dist/pdf-viewer/PdfToolbar.js",
+      "require": "./dist/pdf-viewer/PdfToolbar.cjs"
+    },
+    "./pdf-viewer/pdfErrors": {
+      "types": "./dist/pdf-viewer/pdfErrors.d.ts",
+      "import": "./dist/pdf-viewer/pdfErrors.js",
+      "require": "./dist/pdf-viewer/pdfErrors.cjs"
+    },
+    "./pdf-viewer/pdfOutlineUtils": {
+      "types": "./dist/pdf-viewer/pdfOutlineUtils.d.ts",
+      "import": "./dist/pdf-viewer/pdfOutlineUtils.js",
+      "require": "./dist/pdf-viewer/pdfOutlineUtils.cjs"
+    },
+    "./pdf-viewer/scrollToPage": {
+      "types": "./dist/pdf-viewer/scrollToPage.d.ts",
+      "import": "./dist/pdf-viewer/scrollToPage.js",
+      "require": "./dist/pdf-viewer/scrollToPage.cjs"
+    },
+    "./pdf-viewer/usePdfSearch": {
+      "types": "./dist/pdf-viewer/usePdfSearch.d.ts",
+      "import": "./dist/pdf-viewer/usePdfSearch.js",
+      "require": "./dist/pdf-viewer/usePdfSearch.cjs"
+    },
+    "./docx-viewer/DocxViewer": {
+      "types": "./dist/docx-viewer/DocxViewer.d.ts",
+      "import": "./dist/docx-viewer/DocxViewer.js",
+      "require": "./dist/docx-viewer/DocxViewer.cjs"
+    },
+    "./excel-viewer/ExcelViewer": {
+      "types": "./dist/excel-viewer/ExcelViewer.d.ts",
+      "import": "./dist/excel-viewer/ExcelViewer.js",
+      "require": "./dist/excel-viewer/ExcelViewer.cjs"
+    },
+    "./excel-viewer/SheetTable": {
+      "types": "./dist/excel-viewer/SheetTable.d.ts",
+      "import": "./dist/excel-viewer/SheetTable.js",
+      "require": "./dist/excel-viewer/SheetTable.cjs"
+    },
+    "./image-viewer/ImageViewer": {
+      "types": "./dist/image-viewer/ImageViewer.d.ts",
+      "import": "./dist/image-viewer/ImageViewer.js",
+      "require": "./dist/image-viewer/ImageViewer.cjs"
+    },
+    "./text-viewer/TextViewer": {
+      "types": "./dist/text-viewer/TextViewer.d.ts",
+      "import": "./dist/text-viewer/TextViewer.js",
+      "require": "./dist/text-viewer/TextViewer.cjs"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "./dist/*.d.ts"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@e965/xlsx": ">=0.20.0",
+    "@emotion/react": ">=11.11.0",
+    "@emotion/styled": ">=11.11.0",
+    "@mui/icons-material": ">=9.0.0",
+    "@mui/material": ">=9.0.0",
+    "@tsepulvedacaroca01/react-utils": "workspace:*",
+    "docx-preview": ">=0.4.0",
+    "pdfjs-dist": ">=4.0.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0",
+    "react-pdf": ">=9.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@e965/xlsx": {
+      "optional": true
+    },
+    "docx-preview": {
+      "optional": true
+    },
+    "pdfjs-dist": {
+      "optional": true
+    },
+    "react-pdf": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@e965/xlsx": "^0.20.3",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.0.0",
+    "@mui/material": "^9.0.0",
+    "@tsepulvedacaroca01/react-utils": "workspace:*",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "docx-preview": "^0.4.1",
+    "pdfjs-dist": "6.5.438",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-pdf": "^11.1.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
+    "test": "jest --config jest.config.cjs",
+    "test:coverage": "jest --config jest.config.cjs --coverage",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
+  }
+}

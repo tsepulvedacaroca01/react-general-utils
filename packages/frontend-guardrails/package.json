@@ -1,0 +1,41 @@
+{
+  "name": "@tsepulvedacaroca01/frontend-guardrails",
+  "version": "0.1.0",
+  "description": "Zero-dependency Node.js CLI and programmatic guardrails for React/Next.js codebases (colors, performance, assets, navigation back links, E2E sharding).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "src/**/*.mjs",
+    "!src/**/*.test.mjs",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tsepulvedacaroca01/react-general-utils.git",
+    "directory": "packages/frontend-guardrails"
+  },
+  "bin": {
+    "rg-check-colors": "./src/check-colors.mjs",
+    "rg-check-performance": "./src/check-performance.mjs",
+    "rg-check-assets": "./src/check-assets.mjs",
+    "rg-check-back-links": "./src/check-back-links.mjs",
+    "rg-e2e-shards": "./src/e2e-shards.mjs"
+  },
+  "exports": {
+    "./check-colors": "./src/check-colors.mjs",
+    "./check-performance": "./src/check-performance.mjs",
+    "./check-assets": "./src/check-assets.mjs",
+    "./check-back-links": "./src/check-back-links.mjs",
+    "./e2e-shards": "./src/e2e-shards.mjs"
+  },
+  "scripts": {
+    "test": "node --test \"src/**/*.test.mjs\""
+  }
+}

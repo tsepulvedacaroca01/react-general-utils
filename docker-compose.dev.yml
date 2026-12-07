@@ -1,0 +1,14 @@
+services:
+  app-react-general-utils-dev:
+    build:
+      context: .
+      dockerfile: ./docker/dev/Dockerfile
+    command: sh -c "pnpm typecheck && pnpm build && pnpm test"
+    volumes:
+      - ./:/usr/src/app
+      - /usr/src/app/node_modules
+      - /usr/src/app/packages/react-utils/node_modules
+      - /usr/src/app/packages/frontend-guardrails/node_modules
+      - /usr/src/app/packages/mui-kit/node_modules
+      - /usr/src/app/packages/redux-kit/node_modules
+      - /usr/src/app/packages/document-viewers/node_modules

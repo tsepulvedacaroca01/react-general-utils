@@ -1,0 +1,285 @@
+{
+  "name": "@tsepulvedacaroca01/redux-kit",
+  "version": "0.1.0",
+  "description": "Tree-shakeable Redux Toolkit overlay slices, decoupled Axios RTK Query factory, modal/drawer primitives, permissions context, and server-side autocomplete.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tsepulvedacaroca01/react-general-utils.git",
+    "directory": "packages/redux-kit"
+  },
+  "exports": {
+    "./api/types/requests": {
+      "types": "./dist/api/types/requests.d.ts",
+      "import": "./dist/api/types/requests.js",
+      "require": "./dist/api/types/requests.cjs"
+    },
+    "./api/types/responses": {
+      "types": "./dist/api/types/responses.d.ts",
+      "import": "./dist/api/types/responses.js",
+      "require": "./dist/api/types/responses.cjs"
+    },
+    "./base-query/createAxiosBaseQuery": {
+      "types": "./dist/base-query/createAxiosBaseQuery.d.ts",
+      "import": "./dist/base-query/createAxiosBaseQuery.js",
+      "require": "./dist/base-query/createAxiosBaseQuery.cjs"
+    },
+    "./utils/api": {
+      "types": "./dist/utils/api.d.ts",
+      "import": "./dist/utils/api.js",
+      "require": "./dist/utils/api.cjs"
+    },
+    "./utils/getStoreState": {
+      "types": "./dist/utils/getStoreState.d.ts",
+      "import": "./dist/utils/getStoreState.js",
+      "require": "./dist/utils/getStoreState.cjs"
+    },
+    "./utils/handleErrors": {
+      "types": "./dist/utils/handleErrors.d.ts",
+      "import": "./dist/utils/handleErrors.js",
+      "require": "./dist/utils/handleErrors.cjs"
+    },
+    "./utils/hasPendingQueries": {
+      "types": "./dist/utils/hasPendingQueries.d.ts",
+      "import": "./dist/utils/hasPendingQueries.js",
+      "require": "./dist/utils/hasPendingQueries.cjs"
+    },
+    "./reducers/modal/types": {
+      "types": "./dist/reducers/modal/types.d.ts",
+      "import": "./dist/reducers/modal/types.js",
+      "require": "./dist/reducers/modal/types.cjs"
+    },
+    "./reducers/modal/slice": {
+      "types": "./dist/reducers/modal/slice.d.ts",
+      "import": "./dist/reducers/modal/slice.js",
+      "require": "./dist/reducers/modal/slice.cjs"
+    },
+    "./reducers/modal/ModalDirtyContext": {
+      "types": "./dist/reducers/modal/ModalDirtyContext.d.ts",
+      "import": "./dist/reducers/modal/ModalDirtyContext.js",
+      "require": "./dist/reducers/modal/ModalDirtyContext.cjs"
+    },
+    "./reducers/modal/ModalTemplate": {
+      "types": "./dist/reducers/modal/ModalTemplate.d.ts",
+      "import": "./dist/reducers/modal/ModalTemplate.js",
+      "require": "./dist/reducers/modal/ModalTemplate.cjs"
+    },
+    "./reducers/modal/DialogSkeleton": {
+      "types": "./dist/reducers/modal/DialogSkeleton.d.ts",
+      "import": "./dist/reducers/modal/DialogSkeleton.js",
+      "require": "./dist/reducers/modal/DialogSkeleton.cjs"
+    },
+    "./reducers/modal/ModalHost": {
+      "types": "./dist/reducers/modal/ModalHost.d.ts",
+      "import": "./dist/reducers/modal/ModalHost.js",
+      "require": "./dist/reducers/modal/ModalHost.cjs"
+    },
+    "./reducers/drawer/types": {
+      "types": "./dist/reducers/drawer/types.d.ts",
+      "import": "./dist/reducers/drawer/types.js",
+      "require": "./dist/reducers/drawer/types.cjs"
+    },
+    "./reducers/drawer/slice": {
+      "types": "./dist/reducers/drawer/slice.d.ts",
+      "import": "./dist/reducers/drawer/slice.js",
+      "require": "./dist/reducers/drawer/slice.cjs"
+    },
+    "./reducers/drawer/DrawerTemplate": {
+      "types": "./dist/reducers/drawer/DrawerTemplate.d.ts",
+      "import": "./dist/reducers/drawer/DrawerTemplate.js",
+      "require": "./dist/reducers/drawer/DrawerTemplate.cjs"
+    },
+    "./reducers/drawer/DrawerHost": {
+      "types": "./dist/reducers/drawer/DrawerHost.d.ts",
+      "import": "./dist/reducers/drawer/DrawerHost.js",
+      "require": "./dist/reducers/drawer/DrawerHost.cjs"
+    },
+    "./reducers/wizard/types": {
+      "types": "./dist/reducers/wizard/types.d.ts",
+      "import": "./dist/reducers/wizard/types.js",
+      "require": "./dist/reducers/wizard/types.cjs"
+    },
+    "./reducers/wizard/slice": {
+      "types": "./dist/reducers/wizard/slice.d.ts",
+      "import": "./dist/reducers/wizard/slice.js",
+      "require": "./dist/reducers/wizard/slice.cjs"
+    },
+    "./reducers/media-viewer/types": {
+      "types": "./dist/reducers/media-viewer/types.d.ts",
+      "import": "./dist/reducers/media-viewer/types.js",
+      "require": "./dist/reducers/media-viewer/types.cjs"
+    },
+    "./reducers/media-viewer/slice": {
+      "types": "./dist/reducers/media-viewer/slice.d.ts",
+      "import": "./dist/reducers/media-viewer/slice.js",
+      "require": "./dist/reducers/media-viewer/slice.cjs"
+    },
+    "./reducers/metric/types": {
+      "types": "./dist/reducers/metric/types.d.ts",
+      "import": "./dist/reducers/metric/types.js",
+      "require": "./dist/reducers/metric/types.cjs"
+    },
+    "./reducers/metric/slice": {
+      "types": "./dist/reducers/metric/slice.d.ts",
+      "import": "./dist/reducers/metric/slice.js",
+      "require": "./dist/reducers/metric/slice.cjs"
+    },
+    "./reducers/tour/types": {
+      "types": "./dist/reducers/tour/types.d.ts",
+      "import": "./dist/reducers/tour/types.js",
+      "require": "./dist/reducers/tour/types.cjs"
+    },
+    "./reducers/tour/slice": {
+      "types": "./dist/reducers/tour/slice.d.ts",
+      "import": "./dist/reducers/tour/slice.js",
+      "require": "./dist/reducers/tour/slice.cjs"
+    },
+    "./overlays/GlobalOverlays": {
+      "types": "./dist/overlays/GlobalOverlays.d.ts",
+      "import": "./dist/overlays/GlobalOverlays.js",
+      "require": "./dist/overlays/GlobalOverlays.cjs"
+    },
+    "./permissions/PermissionsContext": {
+      "types": "./dist/permissions/PermissionsContext.d.ts",
+      "import": "./dist/permissions/PermissionsContext.js",
+      "require": "./dist/permissions/PermissionsContext.cjs"
+    },
+    "./permissions/usePermissions": {
+      "types": "./dist/permissions/usePermissions.d.ts",
+      "import": "./dist/permissions/usePermissions.js",
+      "require": "./dist/permissions/usePermissions.cjs"
+    },
+    "./permissions/PermissionGate": {
+      "types": "./dist/permissions/PermissionGate.d.ts",
+      "import": "./dist/permissions/PermissionGate.js",
+      "require": "./dist/permissions/PermissionGate.cjs"
+    },
+    "./modal/ConfirmModal": {
+      "types": "./dist/modal/ConfirmModal.d.ts",
+      "import": "./dist/modal/ConfirmModal.js",
+      "require": "./dist/modal/ConfirmModal.cjs"
+    },
+    "./modal/ModalHeader": {
+      "types": "./dist/modal/ModalHeader.d.ts",
+      "import": "./dist/modal/ModalHeader.js",
+      "require": "./dist/modal/ModalHeader.cjs"
+    },
+    "./modal/ModalFooter": {
+      "types": "./dist/modal/ModalFooter.d.ts",
+      "import": "./dist/modal/ModalFooter.js",
+      "require": "./dist/modal/ModalFooter.cjs"
+    },
+    "./modal/ModalForm": {
+      "types": "./dist/modal/ModalForm.d.ts",
+      "import": "./dist/modal/ModalForm.js",
+      "require": "./dist/modal/ModalForm.cjs"
+    },
+    "./modal/ModalFormError": {
+      "types": "./dist/modal/ModalFormError.d.ts",
+      "import": "./dist/modal/ModalFormError.js",
+      "require": "./dist/modal/ModalFormError.cjs"
+    },
+    "./modal/useConfirmModal": {
+      "types": "./dist/modal/useConfirmModal.d.ts",
+      "import": "./dist/modal/useConfirmModal.js",
+      "require": "./dist/modal/useConfirmModal.cjs"
+    },
+    "./modal/useGuardedClose": {
+      "types": "./dist/modal/useGuardedClose.d.ts",
+      "import": "./dist/modal/useGuardedClose.js",
+      "require": "./dist/modal/useGuardedClose.cjs"
+    },
+    "./modal/submitModalMutation": {
+      "types": "./dist/modal/submitModalMutation.d.ts",
+      "import": "./dist/modal/submitModalMutation.js",
+      "require": "./dist/modal/submitModalMutation.cjs"
+    },
+    "./modal/applyReversibleAction": {
+      "types": "./dist/modal/applyReversibleAction.d.ts",
+      "import": "./dist/modal/applyReversibleAction.js",
+      "require": "./dist/modal/applyReversibleAction.cjs"
+    },
+    "./modal/toConfirmResult": {
+      "types": "./dist/modal/toConfirmResult.d.ts",
+      "import": "./dist/modal/toConfirmResult.js",
+      "require": "./dist/modal/toConfirmResult.cjs"
+    },
+    "./autocomplete/AutocompleteServerSide": {
+      "types": "./dist/autocomplete/AutocompleteServerSide.d.ts",
+      "import": "./dist/autocomplete/AutocompleteServerSide.js",
+      "require": "./dist/autocomplete/AutocompleteServerSide.cjs"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "./dist/*.d.ts"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@emotion/react": ">=11.11.0",
+    "@emotion/styled": ">=11.11.0",
+    "@mui/icons-material": ">=9.0.0",
+    "@mui/material": ">=9.0.0",
+    "@reduxjs/toolkit": ">=2.0.0",
+    "axios": ">=1.0.0",
+    "formik": ">=2.4.0",
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0",
+    "react-redux": ">=9.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@emotion/react": {
+      "optional": true
+    },
+    "@emotion/styled": {
+      "optional": true
+    },
+    "@mui/icons-material": {
+      "optional": true
+    },
+    "@mui/material": {
+      "optional": true
+    },
+    "axios": {
+      "optional": true
+    },
+    "formik": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.0.0",
+    "@mui/material": "^9.0.0",
+    "@reduxjs/toolkit": "^2.6.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "axios": "^1.8.0",
+    "formik": "^2.4.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-redux": "^9.2.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
+    "test": "jest --config jest.config.cjs",
+    "test:coverage": "jest --config jest.config.cjs --coverage",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
+  }
+}

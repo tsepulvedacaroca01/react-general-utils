@@ -1,0 +1,718 @@
+{
+  "name": "@tsepulvedacaroca01/react-utils",
+  "version": "0.1.0",
+  "description": "Tree-shakeable TypeScript/React utility modules (numbers, dates, strings, Chilean RUT, DOM, objects, auth, download, hooks, MUI color mode/contrast, navigation, charts, SEO, error reporting, micro-i18n, tables, tours, URLs, roles).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tsepulvedacaroca01/react-general-utils.git",
+    "directory": "packages/react-utils"
+  },
+  "exports": {
+    "./auth/authRoute": {
+      "types": "./dist/auth/authRoute.d.ts",
+      "import": "./dist/auth/authRoute.js",
+      "require": "./dist/auth/authRoute.cjs"
+    },
+    "./auth/jwtPermissions": {
+      "types": "./dist/auth/jwtPermissions.d.ts",
+      "import": "./dist/auth/jwtPermissions.js",
+      "require": "./dist/auth/jwtPermissions.cjs"
+    },
+    "./auth/jwtVerification": {
+      "types": "./dist/auth/jwtVerification.d.ts",
+      "import": "./dist/auth/jwtVerification.js",
+      "require": "./dist/auth/jwtVerification.cjs"
+    },
+    "./auth/normalizeLogin": {
+      "types": "./dist/auth/normalizeLogin.d.ts",
+      "import": "./dist/auth/normalizeLogin.js",
+      "require": "./dist/auth/normalizeLogin.cjs"
+    },
+    "./auth/sessionCookies": {
+      "types": "./dist/auth/sessionCookies.d.ts",
+      "import": "./dist/auth/sessionCookies.js",
+      "require": "./dist/auth/sessionCookies.cjs"
+    },
+    "./auth/sessionRefresh": {
+      "types": "./dist/auth/sessionRefresh.d.ts",
+      "import": "./dist/auth/sessionRefresh.js",
+      "require": "./dist/auth/sessionRefresh.cjs"
+    },
+    "./auth/singleFlight": {
+      "types": "./dist/auth/singleFlight.d.ts",
+      "import": "./dist/auth/singleFlight.js",
+      "require": "./dist/auth/singleFlight.cjs"
+    },
+    "./chart/adaptChartOptionsToMode": {
+      "types": "./dist/chart/adaptChartOptionsToMode.d.ts",
+      "import": "./dist/chart/adaptChartOptionsToMode.js",
+      "require": "./dist/chart/adaptChartOptionsToMode.cjs"
+    },
+    "./chart/calendarKey": {
+      "types": "./dist/chart/calendarKey.d.ts",
+      "import": "./dist/chart/calendarKey.js",
+      "require": "./dist/chart/calendarKey.cjs"
+    },
+    "./chart/monthlySeries": {
+      "types": "./dist/chart/monthlySeries.d.ts",
+      "import": "./dist/chart/monthlySeries.js",
+      "require": "./dist/chart/monthlySeries.cjs"
+    },
+    "./const/layout": {
+      "types": "./dist/const/layout.d.ts",
+      "import": "./dist/const/layout.js",
+      "require": "./dist/const/layout.cjs"
+    },
+    "./const/statusOptions": {
+      "types": "./dist/const/statusOptions.d.ts",
+      "import": "./dist/const/statusOptions.js",
+      "require": "./dist/const/statusOptions.cjs"
+    },
+    "./date-format/date": {
+      "types": "./dist/date-format/date.d.ts",
+      "import": "./dist/date-format/date.js",
+      "require": "./dist/date-format/date.cjs"
+    },
+    "./date-format/dateFormatShort": {
+      "types": "./dist/date-format/dateFormatShort.d.ts",
+      "import": "./dist/date-format/dateFormatShort.js",
+      "require": "./dist/date-format/dateFormatShort.cjs"
+    },
+    "./date-format/dateTime": {
+      "types": "./dist/date-format/dateTime.d.ts",
+      "import": "./dist/date-format/dateTime.js",
+      "require": "./dist/date-format/dateTime.cjs"
+    },
+    "./date-format/dateTimeShort": {
+      "types": "./dist/date-format/dateTimeShort.d.ts",
+      "import": "./dist/date-format/dateTimeShort.js",
+      "require": "./dist/date-format/dateTimeShort.cjs"
+    },
+    "./date-format/time": {
+      "types": "./dist/date-format/time.d.ts",
+      "import": "./dist/date-format/time.js",
+      "require": "./dist/date-format/time.cjs"
+    },
+    "./dom/animateScroll": {
+      "types": "./dist/dom/animateScroll.d.ts",
+      "import": "./dist/dom/animateScroll.js",
+      "require": "./dist/dom/animateScroll.cjs"
+    },
+    "./dom/copyText": {
+      "types": "./dist/dom/copyText.d.ts",
+      "import": "./dist/dom/copyText.js",
+      "require": "./dist/dom/copyText.cjs"
+    },
+    "./dom/countItemsThatFit": {
+      "types": "./dist/dom/countItemsThatFit.d.ts",
+      "import": "./dist/dom/countItemsThatFit.js",
+      "require": "./dist/dom/countItemsThatFit.cjs"
+    },
+    "./dom/isElementTruncated": {
+      "types": "./dist/dom/isElementTruncated.d.ts",
+      "import": "./dist/dom/isElementTruncated.js",
+      "require": "./dist/dom/isElementTruncated.cjs"
+    },
+    "./dom/isShortcutBlocked": {
+      "types": "./dist/dom/isShortcutBlocked.d.ts",
+      "import": "./dist/dom/isShortcutBlocked.js",
+      "require": "./dist/dom/isShortcutBlocked.cjs"
+    },
+    "./dom/tooltipAnchorRect": {
+      "types": "./dist/dom/tooltipAnchorRect.d.ts",
+      "import": "./dist/dom/tooltipAnchorRect.js",
+      "require": "./dist/dom/tooltipAnchorRect.cjs"
+    },
+    "./download/fetchWithProgress": {
+      "types": "./dist/download/fetchWithProgress.d.ts",
+      "import": "./dist/download/fetchWithProgress.js",
+      "require": "./dist/download/fetchWithProgress.cjs"
+    },
+    "./download/fileIssues": {
+      "types": "./dist/download/fileIssues.d.ts",
+      "import": "./dist/download/fileIssues.js",
+      "require": "./dist/download/fileIssues.cjs"
+    },
+    "./download/getFileExtension": {
+      "types": "./dist/download/getFileExtension.d.ts",
+      "import": "./dist/download/getFileExtension.js",
+      "require": "./dist/download/getFileExtension.cjs"
+    },
+    "./download/handleDownload": {
+      "types": "./dist/download/handleDownload.d.ts",
+      "import": "./dist/download/handleDownload.js",
+      "require": "./dist/download/handleDownload.cjs"
+    },
+    "./download/openAuthenticatedPreview": {
+      "types": "./dist/download/openAuthenticatedPreview.d.ts",
+      "import": "./dist/download/openAuthenticatedPreview.js",
+      "require": "./dist/download/openAuthenticatedPreview.cjs"
+    },
+    "./download/saveBlob": {
+      "types": "./dist/download/saveBlob.d.ts",
+      "import": "./dist/download/saveBlob.js",
+      "require": "./dist/download/saveBlob.cjs"
+    },
+    "./error-reporting/breadcrumbs": {
+      "types": "./dist/error-reporting/breadcrumbs.d.ts",
+      "import": "./dist/error-reporting/breadcrumbs.js",
+      "require": "./dist/error-reporting/breadcrumbs.cjs"
+    },
+    "./error-reporting/buildEvent": {
+      "types": "./dist/error-reporting/buildEvent.d.ts",
+      "import": "./dist/error-reporting/buildEvent.js",
+      "require": "./dist/error-reporting/buildEvent.cjs"
+    },
+    "./error-reporting/describeError": {
+      "types": "./dist/error-reporting/describeError.d.ts",
+      "import": "./dist/error-reporting/describeError.js",
+      "require": "./dist/error-reporting/describeError.cjs"
+    },
+    "./error-reporting/ignore": {
+      "types": "./dist/error-reporting/ignore.d.ts",
+      "import": "./dist/error-reporting/ignore.js",
+      "require": "./dist/error-reporting/ignore.cjs"
+    },
+    "./error-reporting/installBrowserCapture": {
+      "types": "./dist/error-reporting/installBrowserCapture.d.ts",
+      "import": "./dist/error-reporting/installBrowserCapture.js",
+      "require": "./dist/error-reporting/installBrowserCapture.cjs"
+    },
+    "./error-reporting/rateLimit": {
+      "types": "./dist/error-reporting/rateLimit.d.ts",
+      "import": "./dist/error-reporting/rateLimit.js",
+      "require": "./dist/error-reporting/rateLimit.cjs"
+    },
+    "./error-reporting/reporter": {
+      "types": "./dist/error-reporting/reporter.d.ts",
+      "import": "./dist/error-reporting/reporter.js",
+      "require": "./dist/error-reporting/reporter.cjs"
+    },
+    "./error-reporting/routePattern": {
+      "types": "./dist/error-reporting/routePattern.d.ts",
+      "import": "./dist/error-reporting/routePattern.js",
+      "require": "./dist/error-reporting/routePattern.cjs"
+    },
+    "./error-reporting/sanitize": {
+      "types": "./dist/error-reporting/sanitize.d.ts",
+      "import": "./dist/error-reporting/sanitize.js",
+      "require": "./dist/error-reporting/sanitize.cjs"
+    },
+    "./error-reporting/transport": {
+      "types": "./dist/error-reporting/transport.d.ts",
+      "import": "./dist/error-reporting/transport.js",
+      "require": "./dist/error-reporting/transport.cjs"
+    },
+    "./error-reporting/types": {
+      "types": "./dist/error-reporting/types.d.ts",
+      "import": "./dist/error-reporting/types.js",
+      "require": "./dist/error-reporting/types.cjs"
+    },
+    "./errors/getFirstFieldErrorMessage": {
+      "types": "./dist/errors/getFirstFieldErrorMessage.d.ts",
+      "import": "./dist/errors/getFirstFieldErrorMessage.js",
+      "require": "./dist/errors/getFirstFieldErrorMessage.cjs"
+    },
+    "./formik/cleanDeepEmptyValues": {
+      "types": "./dist/formik/cleanDeepEmptyValues.d.ts",
+      "import": "./dist/formik/cleanDeepEmptyValues.js",
+      "require": "./dist/formik/cleanDeepEmptyValues.cjs"
+    },
+    "./generics/getATimeAgoText": {
+      "types": "./dist/generics/getATimeAgoText.d.ts",
+      "import": "./dist/generics/getATimeAgoText.js",
+      "require": "./dist/generics/getATimeAgoText.cjs"
+    },
+    "./hooks/useAutosave": {
+      "types": "./dist/hooks/useAutosave.d.ts",
+      "import": "./dist/hooks/useAutosave.js",
+      "require": "./dist/hooks/useAutosave.cjs"
+    },
+    "./hooks/useColumnPreferences": {
+      "types": "./dist/hooks/useColumnPreferences.d.ts",
+      "import": "./dist/hooks/useColumnPreferences.js",
+      "require": "./dist/hooks/useColumnPreferences.cjs"
+    },
+    "./hooks/useDebouncedSearchTerm": {
+      "types": "./dist/hooks/useDebouncedSearchTerm.d.ts",
+      "import": "./dist/hooks/useDebouncedSearchTerm.js",
+      "require": "./dist/hooks/useDebouncedSearchTerm.cjs"
+    },
+    "./hooks/useDelayedFlag": {
+      "types": "./dist/hooks/useDelayedFlag.d.ts",
+      "import": "./dist/hooks/useDelayedFlag.js",
+      "require": "./dist/hooks/useDelayedFlag.cjs"
+    },
+    "./hooks/useDismissible": {
+      "types": "./dist/hooks/useDismissible.d.ts",
+      "import": "./dist/hooks/useDismissible.js",
+      "require": "./dist/hooks/useDismissible.cjs"
+    },
+    "./hooks/useFileDownload": {
+      "types": "./dist/hooks/useFileDownload.d.ts",
+      "import": "./dist/hooks/useFileDownload.js",
+      "require": "./dist/hooks/useFileDownload.cjs"
+    },
+    "./hooks/useHydrated": {
+      "types": "./dist/hooks/useHydrated.d.ts",
+      "import": "./dist/hooks/useHydrated.js",
+      "require": "./dist/hooks/useHydrated.cjs"
+    },
+    "./hooks/useInView": {
+      "types": "./dist/hooks/useInView.d.ts",
+      "import": "./dist/hooks/useInView.js",
+      "require": "./dist/hooks/useInView.cjs"
+    },
+    "./hooks/useNavigationState": {
+      "types": "./dist/hooks/useNavigationState.d.ts",
+      "import": "./dist/hooks/useNavigationState.js",
+      "require": "./dist/hooks/useNavigationState.cjs"
+    },
+    "./hooks/usePersistedPageSize": {
+      "types": "./dist/hooks/usePersistedPageSize.d.ts",
+      "import": "./dist/hooks/usePersistedPageSize.js",
+      "require": "./dist/hooks/usePersistedPageSize.cjs"
+    },
+    "./hooks/usePersistedPreference": {
+      "types": "./dist/hooks/usePersistedPreference.d.ts",
+      "import": "./dist/hooks/usePersistedPreference.js",
+      "require": "./dist/hooks/usePersistedPreference.cjs"
+    },
+    "./hooks/useRowSelection": {
+      "types": "./dist/hooks/useRowSelection.d.ts",
+      "import": "./dist/hooks/useRowSelection.js",
+      "require": "./dist/hooks/useRowSelection.cjs"
+    },
+    "./hooks/useServerSidePagedList": {
+      "types": "./dist/hooks/useServerSidePagedList.d.ts",
+      "import": "./dist/hooks/useServerSidePagedList.js",
+      "require": "./dist/hooks/useServerSidePagedList.cjs"
+    },
+    "./hooks/useTime": {
+      "types": "./dist/hooks/useTime.d.ts",
+      "import": "./dist/hooks/useTime.js",
+      "require": "./dist/hooks/useTime.cjs"
+    },
+    "./hooks/useUnsavedChangesGuard": {
+      "types": "./dist/hooks/useUnsavedChangesGuard.d.ts",
+      "import": "./dist/hooks/useUnsavedChangesGuard.js",
+      "require": "./dist/hooks/useUnsavedChangesGuard.cjs"
+    },
+    "./i18n/createTranslator": {
+      "types": "./dist/i18n/createTranslator.d.ts",
+      "import": "./dist/i18n/createTranslator.js",
+      "require": "./dist/i18n/createTranslator.cjs"
+    },
+    "./math/randomInteger": {
+      "types": "./dist/math/randomInteger.d.ts",
+      "import": "./dist/math/randomInteger.js",
+      "require": "./dist/math/randomInteger.cjs"
+    },
+    "./mui/colorMode": {
+      "types": "./dist/mui/colorMode.d.ts",
+      "import": "./dist/mui/colorMode.js",
+      "require": "./dist/mui/colorMode.cjs"
+    },
+    "./mui/colorModeStore": {
+      "types": "./dist/mui/colorModeStore.d.ts",
+      "import": "./dist/mui/colorModeStore.js",
+      "require": "./dist/mui/colorModeStore.cjs"
+    },
+    "./mui/colorModeTransition": {
+      "types": "./dist/mui/colorModeTransition.d.ts",
+      "import": "./dist/mui/colorModeTransition.js",
+      "require": "./dist/mui/colorModeTransition.cjs"
+    },
+    "./mui/createEmotionCache": {
+      "types": "./dist/mui/createEmotionCache.d.ts",
+      "import": "./dist/mui/createEmotionCache.js",
+      "require": "./dist/mui/createEmotionCache.cjs"
+    },
+    "./mui/readableColor": {
+      "types": "./dist/mui/readableColor.d.ts",
+      "import": "./dist/mui/readableColor.js",
+      "require": "./dist/mui/readableColor.cjs"
+    },
+    "./mui/spotlightColors": {
+      "types": "./dist/mui/spotlightColors.d.ts",
+      "import": "./dist/mui/spotlightColors.js",
+      "require": "./dist/mui/spotlightColors.cjs"
+    },
+    "./mui/typographyColor": {
+      "types": "./dist/mui/typographyColor.d.ts",
+      "import": "./dist/mui/typographyColor.js",
+      "require": "./dist/mui/typographyColor.cjs"
+    },
+    "./navigation/glideElementToTop": {
+      "types": "./dist/navigation/glideElementToTop.d.ts",
+      "import": "./dist/navigation/glideElementToTop.js",
+      "require": "./dist/navigation/glideElementToTop.cjs"
+    },
+    "./navigation/navigationStack": {
+      "types": "./dist/navigation/navigationStack.d.ts",
+      "import": "./dist/navigation/navigationStack.js",
+      "require": "./dist/navigation/navigationStack.cjs"
+    },
+    "./navigation/navigationStore": {
+      "types": "./dist/navigation/navigationStore.d.ts",
+      "import": "./dist/navigation/navigationStore.js",
+      "require": "./dist/navigation/navigationStore.cjs"
+    },
+    "./navigation/replaceHistoryUrl": {
+      "types": "./dist/navigation/replaceHistoryUrl.d.ts",
+      "import": "./dist/navigation/replaceHistoryUrl.js",
+      "require": "./dist/navigation/replaceHistoryUrl.cjs"
+    },
+    "./navigation/restoreScroll": {
+      "types": "./dist/navigation/restoreScroll.d.ts",
+      "import": "./dist/navigation/restoreScroll.js",
+      "require": "./dist/navigation/restoreScroll.cjs"
+    },
+    "./navigation/scrollMemory": {
+      "types": "./dist/navigation/scrollMemory.d.ts",
+      "import": "./dist/navigation/scrollMemory.js",
+      "require": "./dist/navigation/scrollMemory.cjs"
+    },
+    "./navigation/scrollStore": {
+      "types": "./dist/navigation/scrollStore.d.ts",
+      "import": "./dist/navigation/scrollStore.js",
+      "require": "./dist/navigation/scrollStore.cjs"
+    },
+    "./number/amountRangeSteps": {
+      "types": "./dist/number/amountRangeSteps.d.ts",
+      "import": "./dist/number/amountRangeSteps.js",
+      "require": "./dist/number/amountRangeSteps.cjs"
+    },
+    "./number/describePeriodChange": {
+      "types": "./dist/number/describePeriodChange.d.ts",
+      "import": "./dist/number/describePeriodChange.js",
+      "require": "./dist/number/describePeriodChange.cjs"
+    },
+    "./number/formatBytes": {
+      "types": "./dist/number/formatBytes.d.ts",
+      "import": "./dist/number/formatBytes.js",
+      "require": "./dist/number/formatBytes.cjs"
+    },
+    "./number/formatCompactAmount": {
+      "types": "./dist/number/formatCompactAmount.d.ts",
+      "import": "./dist/number/formatCompactAmount.js",
+      "require": "./dist/number/formatCompactAmount.cjs"
+    },
+    "./number/formatCurrency": {
+      "types": "./dist/number/formatCurrency.d.ts",
+      "import": "./dist/number/formatCurrency.js",
+      "require": "./dist/number/formatCurrency.cjs"
+    },
+    "./number/formatDuration": {
+      "types": "./dist/number/formatDuration.d.ts",
+      "import": "./dist/number/formatDuration.js",
+      "require": "./dist/number/formatDuration.cjs"
+    },
+    "./number/formatElapsedSeconds": {
+      "types": "./dist/number/formatElapsedSeconds.d.ts",
+      "import": "./dist/number/formatElapsedSeconds.js",
+      "require": "./dist/number/formatElapsedSeconds.cjs"
+    },
+    "./number/formatNumber": {
+      "types": "./dist/number/formatNumber.d.ts",
+      "import": "./dist/number/formatNumber.js",
+      "require": "./dist/number/formatNumber.cjs"
+    },
+    "./number/formatPercent": {
+      "types": "./dist/number/formatPercent.d.ts",
+      "import": "./dist/number/formatPercent.js",
+      "require": "./dist/number/formatPercent.cjs"
+    },
+    "./number/formatSignedPercent": {
+      "types": "./dist/number/formatSignedPercent.d.ts",
+      "import": "./dist/number/formatSignedPercent.js",
+      "require": "./dist/number/formatSignedPercent.cjs"
+    },
+    "./number/relativeDifference": {
+      "types": "./dist/number/relativeDifference.d.ts",
+      "import": "./dist/number/relativeDifference.js",
+      "require": "./dist/number/relativeDifference.cjs"
+    },
+    "./number/roundDecimals": {
+      "types": "./dist/number/roundDecimals.d.ts",
+      "import": "./dist/number/roundDecimals.js",
+      "require": "./dist/number/roundDecimals.cjs"
+    },
+    "./objects/getValueFromString": {
+      "types": "./dist/objects/getValueFromString.d.ts",
+      "import": "./dist/objects/getValueFromString.js",
+      "require": "./dist/objects/getValueFromString.cjs"
+    },
+    "./objects/objectPath": {
+      "types": "./dist/objects/objectPath.d.ts",
+      "import": "./dist/objects/objectPath.js",
+      "require": "./dist/objects/objectPath.cjs"
+    },
+    "./objects/queryToString": {
+      "types": "./dist/objects/queryToString.d.ts",
+      "import": "./dist/objects/queryToString.js",
+      "require": "./dist/objects/queryToString.cjs"
+    },
+    "./objects/setValueFromString": {
+      "types": "./dist/objects/setValueFromString.d.ts",
+      "import": "./dist/objects/setValueFromString.js",
+      "require": "./dist/objects/setValueFromString.cjs"
+    },
+    "./react/flattenChildren": {
+      "types": "./dist/react/flattenChildren.d.ts",
+      "import": "./dist/react/flattenChildren.js",
+      "require": "./dist/react/flattenChildren.cjs"
+    },
+    "./role/diffPermissions": {
+      "types": "./dist/role/diffPermissions.d.ts",
+      "import": "./dist/role/diffPermissions.js",
+      "require": "./dist/role/diffPermissions.cjs"
+    },
+    "./role/hasAdministratorRole": {
+      "types": "./dist/role/hasAdministratorRole.d.ts",
+      "import": "./dist/role/hasAdministratorRole.js",
+      "require": "./dist/role/hasAdministratorRole.cjs"
+    },
+    "./rut/formatRut": {
+      "types": "./dist/rut/formatRut.d.ts",
+      "import": "./dist/rut/formatRut.js",
+      "require": "./dist/rut/formatRut.cjs"
+    },
+    "./rut/rutError": {
+      "types": "./dist/rut/rutError.d.ts",
+      "import": "./dist/rut/rutError.js",
+      "require": "./dist/rut/rutError.cjs"
+    },
+    "./rut/rutMask": {
+      "types": "./dist/rut/rutMask.d.ts",
+      "import": "./dist/rut/rutMask.js",
+      "require": "./dist/rut/rutMask.cjs"
+    },
+    "./rut/rutSchema": {
+      "types": "./dist/rut/rutSchema.d.ts",
+      "import": "./dist/rut/rutSchema.js",
+      "require": "./dist/rut/rutSchema.cjs"
+    },
+    "./rut/validateRut": {
+      "types": "./dist/rut/validateRut.d.ts",
+      "import": "./dist/rut/validateRut.js",
+      "require": "./dist/rut/validateRut.cjs"
+    },
+    "./seo/analytics": {
+      "types": "./dist/seo/analytics.d.ts",
+      "import": "./dist/seo/analytics.js",
+      "require": "./dist/seo/analytics.cjs"
+    },
+    "./seo/consent": {
+      "types": "./dist/seo/consent.d.ts",
+      "import": "./dist/seo/consent.js",
+      "require": "./dist/seo/consent.cjs"
+    },
+    "./seo/crawlerFiles": {
+      "types": "./dist/seo/crawlerFiles.d.ts",
+      "import": "./dist/seo/crawlerFiles.js",
+      "require": "./dist/seo/crawlerFiles.cjs"
+    },
+    "./seo/siteHost": {
+      "types": "./dist/seo/siteHost.d.ts",
+      "import": "./dist/seo/siteHost.js",
+      "require": "./dist/seo/siteHost.cjs"
+    },
+    "./seo/siteUrl": {
+      "types": "./dist/seo/siteUrl.d.ts",
+      "import": "./dist/seo/siteUrl.js",
+      "require": "./dist/seo/siteUrl.cjs"
+    },
+    "./string/capitalize": {
+      "types": "./dist/string/capitalize.d.ts",
+      "import": "./dist/string/capitalize.js",
+      "require": "./dist/string/capitalize.cjs"
+    },
+    "./string/decodeHtmlEntities": {
+      "types": "./dist/string/decodeHtmlEntities.d.ts",
+      "import": "./dist/string/decodeHtmlEntities.js",
+      "require": "./dist/string/decodeHtmlEntities.cjs"
+    },
+    "./string/findTextMatches": {
+      "types": "./dist/string/findTextMatches.d.ts",
+      "import": "./dist/string/findTextMatches.js",
+      "require": "./dist/string/findTextMatches.cjs"
+    },
+    "./string/foldText": {
+      "types": "./dist/string/foldText.d.ts",
+      "import": "./dist/string/foldText.js",
+      "require": "./dist/string/foldText.cjs"
+    },
+    "./string/getInitials": {
+      "types": "./dist/string/getInitials.d.ts",
+      "import": "./dist/string/getInitials.js",
+      "require": "./dist/string/getInitials.cjs"
+    },
+    "./string/isValidSlug": {
+      "types": "./dist/string/isValidSlug.d.ts",
+      "import": "./dist/string/isValidSlug.js",
+      "require": "./dist/string/isValidSlug.cjs"
+    },
+    "./string/replaceAll": {
+      "types": "./dist/string/replaceAll.d.ts",
+      "import": "./dist/string/replaceAll.js",
+      "require": "./dist/string/replaceAll.cjs"
+    },
+    "./string/slugify": {
+      "types": "./dist/string/slugify.d.ts",
+      "import": "./dist/string/slugify.js",
+      "require": "./dist/string/slugify.cjs"
+    },
+    "./string/truncateString": {
+      "types": "./dist/string/truncateString.d.ts",
+      "import": "./dist/string/truncateString.js",
+      "require": "./dist/string/truncateString.cjs"
+    },
+    "./string/uuidv4": {
+      "types": "./dist/string/uuidv4.d.ts",
+      "import": "./dist/string/uuidv4.js",
+      "require": "./dist/string/uuidv4.cjs"
+    },
+    "./tables/columnPreferences": {
+      "types": "./dist/tables/columnPreferences.d.ts",
+      "import": "./dist/tables/columnPreferences.js",
+      "require": "./dist/tables/columnPreferences.cjs"
+    },
+    "./tours/getTourStatus": {
+      "types": "./dist/tours/getTourStatus.d.ts",
+      "import": "./dist/tours/getTourStatus.js",
+      "require": "./dist/tours/getTourStatus.cjs"
+    },
+    "./tours/selectTourSteps": {
+      "types": "./dist/tours/selectTourSteps.d.ts",
+      "import": "./dist/tours/selectTourSteps.js",
+      "require": "./dist/tours/selectTourSteps.cjs"
+    },
+    "./tours/tourTarget": {
+      "types": "./dist/tours/tourTarget.d.ts",
+      "import": "./dist/tours/tourTarget.js",
+      "require": "./dist/tours/tourTarget.cjs"
+    },
+    "./tours/types": {
+      "types": "./dist/tours/types.d.ts",
+      "import": "./dist/tours/types.js",
+      "require": "./dist/tours/types.cjs"
+    },
+    "./types/Query": {
+      "types": "./dist/types/Query.d.ts",
+      "import": "./dist/types/Query.js",
+      "require": "./dist/types/Query.cjs"
+    },
+    "./url/getSafeRedirectPath": {
+      "types": "./dist/url/getSafeRedirectPath.d.ts",
+      "import": "./dist/url/getSafeRedirectPath.js",
+      "require": "./dist/url/getSafeRedirectPath.cjs"
+    },
+    "./url/opensInNewTab": {
+      "types": "./dist/url/opensInNewTab.d.ts",
+      "import": "./dist/url/opensInNewTab.js",
+      "require": "./dist/url/opensInNewTab.cjs"
+    },
+    "./url/prefixUrlKeys": {
+      "types": "./dist/url/prefixUrlKeys.d.ts",
+      "import": "./dist/url/prefixUrlKeys.js",
+      "require": "./dist/url/prefixUrlKeys.cjs"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "./dist/*.d.ts"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@emotion/cache": ">=11.0.0",
+    "@mui/material": ">=7.0.0",
+    "axios": ">=1.0.0",
+    "cookies-next": ">=4.0.0",
+    "dayjs": ">=1.11.0",
+    "jose": ">=5.0.0",
+    "js-file-download": ">=0.4.0",
+    "lodash": ">=4.17.0",
+    "next": ">=14.0.0",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "use-debounce": ">=10.0.0",
+    "yup": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@emotion/cache": {
+      "optional": true
+    },
+    "@mui/material": {
+      "optional": true
+    },
+    "axios": {
+      "optional": true
+    },
+    "cookies-next": {
+      "optional": true
+    },
+    "dayjs": {
+      "optional": true
+    },
+    "jose": {
+      "optional": true
+    },
+    "js-file-download": {
+      "optional": true
+    },
+    "lodash": {
+      "optional": true
+    },
+    "next": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "use-debounce": {
+      "optional": true
+    },
+    "yup": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
+    "test": "jest --config jest.config.cjs",
+    "test:coverage": "jest --config jest.config.cjs --coverage",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "devDependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "axios": "^1.8.0",
+    "cookies-next": "^6.2.0",
+    "jose": "^6.0.0",
+    "js-file-download": "^0.4.12",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "use-debounce": "^10.1.0"
+  }
+}
