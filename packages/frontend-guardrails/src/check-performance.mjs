@@ -12,6 +12,7 @@
  *  7. Avoid importing eager date pickers inside filter directories.
  *  8. Avoid fresh `[]` / `{}` default prop literals in memoized input directories.
  *  9. Avoid subscribing with state HOCs (`withModal`, `withDrawer`, `withTour`) where action-only HOCs suffice.
+ * 10. Avoid importing `domAnimation` eagerly outside lazy feature modules (prefer `loadDomAnimation`).
  *
  * Usage:
  *   rg-check-performance [--root=<dir>] [--dirs=src,libs]
@@ -50,6 +51,7 @@ export function checkPerformance({
   memoizedInputDirs = ['libs/components/commons/src/inputs/', 'src/components/inputs/'],
   stateHocFiles = new Set(),
   stateHocNames = ['Modal', 'Drawer', 'Tour'],
+  allowDomAnimationFiles = new Set(),
 } = {}) {
   const errors = [];
   const fail = (file, line, message) => errors.push(`${file}:${line}  ${message}`);
@@ -117,6 +119,18 @@ export function checkPerformance({
       if (stateHocRegex && !stateHocFiles.has(file) && !file.endsWith('/connected.ts')) {
         for (const match of source.matchAll(stateHocRegex)) {
           fail(file, lineOf(match.index), `\`with${match[1]}\` subscribes to slice state: use \`with${match[1]}Actions\` unless reading state`);
+        }
+      }
+      // 10. eager domAnimation outside dedicated lazy module
+      const isDomAnimationFeatureFile =
+        allowDomAnimationFiles.has(file) || /(?:^|\/)domAnimationFeatures\.(tsx?|mts|js)$/.test(file);
+      if (!isDomAnimationFeatureFile) {
+        for (const match of source.matchAll(/import\s*\{[^}]*\bdomAnimation\b[^}]*\}\s*from\s*['"]framer-motion['"]/g)) {
+          fail(
+            file,
+            lineOf(match.index),
+            'eager `domAnimation` import from framer-motion: load asynchronously via `loadDomAnimation`',
+          );
         }
       }
     }

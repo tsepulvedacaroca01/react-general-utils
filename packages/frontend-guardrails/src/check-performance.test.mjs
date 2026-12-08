@@ -21,6 +21,7 @@ describe('check-performance', () => {
           "import { useTranslation } from 'react-i18next';",
           "import Swal from 'sweetalert2';",
           'export const hoc = withModal(Component);',
+          "import { domAnimation } from 'framer-motion';",
         ].join('\n'),
       );
 
@@ -35,11 +36,12 @@ describe('check-performance', () => {
       );
 
       const errors = checkPerformance({ root, scanDirs: ['src'] });
-      assert.equal(errors.length, 5);
+      assert.equal(errors.length, 6);
       assert.ok(errors.some((e) => e.includes('src/Bad.tsx:2') && e.includes('framer-motion')));
       assert.ok(errors.some((e) => e.includes('src/Bad.tsx:3') && e.includes('react-i18next')));
       assert.ok(errors.some((e) => e.includes('src/Bad.tsx:4') && e.includes('sweetalert2')));
       assert.ok(errors.some((e) => e.includes('src/Bad.tsx:5') && e.includes('withModal')));
+      assert.ok(errors.some((e) => e.includes('src/Bad.tsx:6') && e.includes('domAnimation')));
       assert.ok(errors.some((e) => e.includes('src/components/inputs/Select.tsx:2')));
     } finally {
       rmSync(root, { recursive: true, force: true });
@@ -49,7 +51,11 @@ describe('check-performance', () => {
   it('passes cleanly on compliant code', () => {
     const root = mkdtempSync(path.join(tmpdir(), 'check-perf-ok-'));
     try {
-      mkdirSync(path.join(root, 'src'), { recursive: true });
+      mkdirSync(path.join(root, 'src/animation'), { recursive: true });
+      writeFileSync(
+        path.join(root, 'src/animation/domAnimationFeatures.ts'),
+        "import { domAnimation } from 'framer-motion';\nexport { domAnimation };\n",
+      );
       writeFileSync(
         path.join(root, 'src/Good.tsx'),
         "import { m } from 'framer-motion';\nexport const Box = withModalActions(m.div);\n",

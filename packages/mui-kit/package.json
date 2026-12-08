@@ -100,6 +100,16 @@
       "import": "./dist/animation/useReducedMotionSafe.js",
       "require": "./dist/animation/useReducedMotionSafe.cjs"
     },
+    "./animation/domAnimationFeatures": {
+      "types": "./dist/animation/domAnimationFeatures.d.ts",
+      "import": "./dist/animation/domAnimationFeatures.js",
+      "require": "./dist/animation/domAnimationFeatures.cjs"
+    },
+    "./animation/loadDomAnimation": {
+      "types": "./dist/animation/loadDomAnimation.d.ts",
+      "import": "./dist/animation/loadDomAnimation.js",
+      "require": "./dist/animation/loadDomAnimation.cjs"
+    },
     "./animation/domMaxFeatures": {
       "types": "./dist/animation/domMaxFeatures.d.ts",
       "import": "./dist/animation/domMaxFeatures.js",
