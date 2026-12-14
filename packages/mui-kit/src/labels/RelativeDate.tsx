@@ -5,7 +5,7 @@ import dateFormatShort from '@tsepulvedacaroca01/react-utils/date-format/dateFor
 import dateTimeFormat from '@tsepulvedacaroca01/react-utils/date-format/dateTime';
 import { useMinuteTick } from '@tsepulvedacaroca01/react-utils/hooks/useTime';
 import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
+import relativeTime from 'dayjs/plugin/relativeTime.js';
 import React from 'react';
 
 import Tooltip from '../tooltips/Tooltip';

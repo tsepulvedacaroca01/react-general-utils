@@ -1,6 +1,6 @@
 {
   "name": "@tsepulvedacaroca01/react-utils",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Tree-shakeable TypeScript/React utility modules (numbers, dates, strings, Chilean RUT, DOM, objects, auth, download, hooks, MUI color mode/contrast, navigation, charts, SEO, error reporting, micro-i18n, tables, tours, URLs, roles).",
   "license": "MIT",
   "type": "module",

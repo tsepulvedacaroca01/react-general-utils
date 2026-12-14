@@ -5,7 +5,7 @@ import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import dateTimeFormat from '@tsepulvedacaroca01/react-utils/date-format/dateTime';
 import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
+import relativeTime from 'dayjs/plugin/relativeTime.js';
 import React from 'react';
 
 import { softChipColors } from '../theme/readableColor';

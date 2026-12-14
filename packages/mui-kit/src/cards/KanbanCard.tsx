@@ -5,7 +5,7 @@ import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { m } from 'framer-motion';
-import isEqual from 'lodash/isEqual';
+import isEqual from 'lodash/isEqual.js';
 import React from 'react';
 
 import { MOTION_DURATION_BASE, MOTION_EASE } from '../animation/motionTokens';
