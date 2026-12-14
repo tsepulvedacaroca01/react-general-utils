@@ -1,11 +1,16 @@
 'use client';
 
+import useHydrated from '@tsepulvedacaroca01/react-utils/hooks/useHydrated';
 import { useReducedMotion } from 'framer-motion';
 
 /**
- * Devuelve `true` cuando el usuario prefiere movimiento reducido o mientras se desconoce (SSR),
- * evitando renderizar contenido invisible (`opacity: 0`) en el servidor.
+ * Devuelve `true` en el servidor y durante la hidratación inicial del cliente (asegurando
+ * coincidencia entre SSR y primer pintado sin contenido con `opacity: 0`), o cuando el
+ * usuario prefiere movimiento reducido.
  */
 export default function useReducedMotionSafe(): boolean {
-  return useReducedMotion() !== false;
+  const hydrated = useHydrated();
+  const prefersReduced = useReducedMotion();
+
+  return !hydrated || prefersReduced !== false;
 }

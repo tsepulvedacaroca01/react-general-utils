@@ -1,6 +1,6 @@
 {
   "name": "@tsepulvedacaroca01/redux-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tree-shakeable Redux Toolkit overlay slices, decoupled Axios RTK Query factory, modal/drawer primitives, permissions context, and server-side autocomplete.",
   "license": "MIT",
   "type": "module",

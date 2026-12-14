@@ -3,6 +3,7 @@
 import Typography from '@mui/material/Typography';
 import dateFormatShort from '@tsepulvedacaroca01/react-utils/date-format/dateFormatShort';
 import dateTimeFormat from '@tsepulvedacaroca01/react-utils/date-format/dateTime';
+import { useMinuteTick } from '@tsepulvedacaroca01/react-utils/hooks/useTime';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import React from 'react';
@@ -26,6 +27,11 @@ export type RelativeDateProps = {
   /** Texto mostrado cuando la fecha no existe o es inválida. */
   placeholder?: string;
   labels?: RelativeDateLabels;
+  /**
+   * Activa refresco cada 60 segundos usando el ticker compartido (`useMinuteTick`).
+   * Mantener `false` (por defecto) en tablas estáticas.
+   */
+  live?: boolean;
 };
 
 /** Formatea una fecha como texto relativo corto o fecha absoluta pasada la ventana de 30 días. */
@@ -53,7 +59,10 @@ function RelativeDate({
   variant = 'body2',
   placeholder = '—',
   labels,
+  live = false,
 }: RelativeDateProps) {
+  const minuteTick = useMinuteTick(live);
+  void minuteTick;
   const target = value ? dayjs(value) : null;
 
   if (!value || !target || !target.isValid()) {

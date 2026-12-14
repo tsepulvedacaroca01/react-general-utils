@@ -1,7 +1,7 @@
 {
   "name": "react-general-utils-monorepo",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reusable React/TypeScript utilities, frontend guardrails, and UI/state kits.",
   "packageManager": "pnpm@11.28.6",
   "engines": {

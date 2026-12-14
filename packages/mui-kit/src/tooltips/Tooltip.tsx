@@ -80,7 +80,11 @@ function Tooltip({
   };
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === 'mouse' && !event.currentTarget.matches(CONTROL_SELECTOR)) {
+    const isControl =
+      event.currentTarget.matches(CONTROL_SELECTOR) ||
+      (event.target instanceof Element && Boolean(event.target.closest(CONTROL_SELECTOR)));
+
+    if (event.pointerType === 'mouse' && !isControl) {
       suppressedRef.current = true;
       setOpen(false);
     }
