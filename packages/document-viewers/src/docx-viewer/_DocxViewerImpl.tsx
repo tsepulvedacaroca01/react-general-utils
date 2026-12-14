@@ -20,6 +20,7 @@ import {
   usePersistedViewerPreference,
 } from '../document-viewer/_viewerHelpers';
 import describeFileError from '../document-viewer/describeFileError';
+import type { FileIssue } from '../document-viewer/fileIssues';
 import { getFileIssueFromStatus } from '../document-viewer/fileIssues';
 import nextPaint from '../document-viewer/nextPaint';
 import useDomTextSearch, {
@@ -48,13 +49,20 @@ export type DocxViewerProps = {
   height?: string;
   /** Panel lateral opcional junto al documento. */
   sidePanel?: React.ReactNode;
+  /** Mensajes personalizados por tipo de fallo al obtener el documento. */
+  fileIssueMessages?: Partial<Record<FileIssue, string>>;
 };
 
 type RenderResult =
   | { data: ArrayBuffer; status: 'done'; pages: number }
   | { data: ArrayBuffer; status: 'error' };
 
-function DocxViewerImpl({ file, height, sidePanel }: DocxViewerProps): React.ReactElement {
+function DocxViewerImpl({
+  file,
+  height,
+  sidePanel,
+  fileIssueMessages,
+}: DocxViewerProps): React.ReactElement {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const download = useFileDownload(file);
   const [rendered, setRendered] = React.useState<RenderResult | null>(null);
@@ -111,7 +119,7 @@ function DocxViewerImpl({ file, height, sidePanel }: DocxViewerProps): React.Rea
   const hasError = phase === 'error';
   let errorMessage: string | undefined;
   if (download.error) {
-    errorMessage = describeFileError(download.error);
+    errorMessage = describeFileError(download.error, fileIssueMessages);
   } else if (hasError) {
     errorMessage =
       'No se pudo interpretar el documento. Puede estar dañado o ser un .doc antiguo; descárgalo para abrirlo en tu equipo.';

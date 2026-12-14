@@ -8,6 +8,7 @@ import formatNumber from '@tsepulvedacaroca01/react-utils/number/formatNumber';
 import React from 'react';
 
 import describeFileError from '../document-viewer/describeFileError';
+import type { FileIssue } from '../document-viewer/fileIssues';
 import { getFileIssueFromStatus } from '../document-viewer/fileIssues';
 import useFileDownload from '../document-viewer/useFileDownload';
 import ViewerErrorState from '../document-viewer/ViewerErrorState';
@@ -21,6 +22,8 @@ export type TextViewerProps = {
   height?: string;
   /** Panel lateral opcional junto al archivo de texto. */
   sidePanel?: React.ReactNode;
+  /** Mensajes personalizados por tipo de fallo al obtener el documento. */
+  fileIssueMessages?: Partial<Record<FileIssue, string>>;
 };
 
 /** Decodifica un `ArrayBuffer` como UTF-8 estricto o Latin-1 como respaldo para archivos antiguos. */
@@ -32,7 +35,12 @@ export function decodeTextBuffer(data: ArrayBuffer): string {
   }
 }
 
-function TextViewerImpl({ file, height, sidePanel }: TextViewerProps): React.ReactElement {
+function TextViewerImpl({
+  file,
+  height,
+  sidePanel,
+  fileIssueMessages,
+}: TextViewerProps): React.ReactElement {
   const download = useFileDownload(file);
   const { data } = download;
 
@@ -87,7 +95,7 @@ function TextViewerImpl({ file, height, sidePanel }: TextViewerProps): React.Rea
         {download.error && (
           <ViewerErrorState
             kind="text"
-            message={describeFileError(download.error)}
+            message={describeFileError(download.error, fileIssueMessages)}
             issue={getFileIssueFromStatus(download.error.status)}
             onRetry={download.retry}
             downloadUrl={file}

@@ -13,6 +13,9 @@ describe('pdfErrors', () => {
     expect(describePdfError({ name: 'PasswordException' })).toContain('contraseña');
     expect(describePdfError({ name: 'InvalidPDFException' })).toContain('dañado');
     expect(describePdfError({ name: 'MissingPDFException' })).toContain('ya no está disponible');
+    expect(
+      describePdfError({ name: 'MissingPDFException' }, { missing: 'Eliminado por vencimiento.' }),
+    ).toBe('Eliminado por vencimiento.');
     expect(describePdfError(new Error('unknown'))).toContain('Ocurrió un problema');
   });
 });

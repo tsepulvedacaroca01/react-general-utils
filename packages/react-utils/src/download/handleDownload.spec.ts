@@ -47,4 +47,15 @@ describe('handleDownload', () => {
 
     expect(onError).toHaveBeenCalledWith(FILE_ISSUE_MESSAGES.missing);
   });
+
+  it('uses custom fileIssueMessages override when provided on download error', async () => {
+    mockedGet.mockRejectedValue(Object.assign(new Error('404'), { isAxiosError: true, response: { status: 404 } }));
+    const onError = jest.fn();
+    const custom = { missing: 'Mensaje específico de dominio para archivo eliminado.' };
+
+    handleDownload('https://cdn.example.com/files/missing.pdf', 'Missing', onError, custom);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(onError).toHaveBeenCalledWith(custom.missing);
+  });
 });

@@ -81,6 +81,8 @@ export type PDFViewerProps = {
   pageRequest?: { page: number; key: number };
   /** Ruta personalizada del worker de pdf.js (si la app sirve el worker desde otra URL). */
   workerSrc?: string;
+  /** Mensajes personalizados por tipo de fallo al obtener el documento. */
+  fileIssueMessages?: Partial<Record<FileIssue, string>>;
 } & Omit<DocumentProps, 'onLoadSuccess'>;
 
 function PDFViewerImpl({
@@ -91,6 +93,7 @@ function PDFViewerImpl({
   sidePanel,
   pageRequest,
   workerSrc,
+  fileIssueMessages,
   ...props
 }: PDFViewerProps): React.ReactElement {
   React.useMemo(() => {
@@ -213,7 +216,7 @@ function PDFViewerImpl({
   };
 
   const handleLoadError = (error: Error) => {
-    setLoadError(describePdfError(error));
+    setLoadError(describePdfError(error, fileIssueMessages));
     setLoadIssue(getPdfFileIssue(error));
     setCurrentNumPages(0);
     setPdf(null);

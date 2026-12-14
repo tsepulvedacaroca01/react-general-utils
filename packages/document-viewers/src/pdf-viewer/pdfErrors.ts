@@ -17,7 +17,10 @@ export function getPdfFileIssue(error: unknown): FileIssue | null {
 }
 
 /** Devuelve un mensaje comprensible en español para fallos de carga de pdf.js. */
-export default function describePdfError(error: unknown): string {
+export default function describePdfError(
+  error: unknown,
+  customMessages?: Partial<Record<FileIssue, string>>,
+): string {
   const { name } = (error ?? {}) as PdfErrorShape;
 
   if (name === 'PasswordException') {
@@ -30,7 +33,7 @@ export default function describePdfError(error: unknown): string {
 
   const issue = getPdfFileIssue(error);
 
-  if (issue && issue !== 'offline') return describeFileIssue(issue);
+  if (issue && issue !== 'offline') return describeFileIssue(issue, customMessages);
 
   return 'Ocurrió un problema al leer el PDF. Reintenta, o descárgalo para verlo en tu equipo.';
 }

@@ -13,6 +13,7 @@ import foldText from '@tsepulvedacaroca01/react-utils/string/foldText';
 import React from 'react';
 
 import describeFileError from '../document-viewer/describeFileError';
+import type { FileIssue } from '../document-viewer/fileIssues';
 import { getFileIssueFromStatus } from '../document-viewer/fileIssues';
 import nextPaint from '../document-viewer/nextPaint';
 import useFileDownload from '../document-viewer/useFileDownload';
@@ -31,6 +32,8 @@ export type ExcelViewerProps = {
   height?: string;
   /** Panel lateral opcional junto a la planilla. */
   sidePanel?: React.ReactNode;
+  /** Mensajes personalizados por tipo de fallo al obtener el documento. */
+  fileIssueMessages?: Partial<Record<FileIssue, string>>;
 };
 
 type SheetInfo = { name: string; totalRows: number; totalCols: number };
@@ -50,7 +53,12 @@ export function describeExcelParseError(error: unknown): string {
   return 'No se pudo interpretar la planilla. Puede estar dañada o tener un formato no compatible; descárgala para abrirla en tu equipo.';
 }
 
-function ExcelViewerImpl({ file, height, sidePanel }: ExcelViewerProps): React.ReactElement {
+function ExcelViewerImpl({
+  file,
+  height,
+  sidePanel,
+  fileIssueMessages,
+}: ExcelViewerProps): React.ReactElement {
   const download = useFileDownload(file);
   const [parsed, setParsed] = React.useState<ParseResult | null>(null);
   const [activeSheet, setActiveSheet] = React.useState(0);
@@ -149,7 +157,7 @@ function ExcelViewerImpl({ file, height, sidePanel }: ExcelViewerProps): React.R
   const hasError = phase === 'error';
   let errorMessage: string | undefined;
   if (download.error) {
-    errorMessage = describeFileError(download.error);
+    errorMessage = describeFileError(download.error, fileIssueMessages);
   } else if (result?.status === 'error') {
     errorMessage = result.message;
   }

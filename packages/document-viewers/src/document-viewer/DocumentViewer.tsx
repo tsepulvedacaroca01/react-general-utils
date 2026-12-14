@@ -7,6 +7,7 @@ import ExcelViewer from '../excel-viewer/ExcelViewer';
 import ImageViewer from '../image-viewer/ImageViewer';
 import PDFViewer from '../pdf-viewer/PDFViewer';
 import TextViewer from '../text-viewer/TextViewer';
+import type { FileIssue } from './fileIssues';
 import getPreviewKind from './previewKind';
 import ViewerErrorState from './ViewerErrorState';
 import type { ViewerKind } from './viewerKinds';
@@ -29,6 +30,8 @@ export type DocumentViewerProps = {
   };
   /** Elemento alternativo cuando el formato no es compatible. */
   unsupportedFallback?: React.ReactNode;
+  /** Mensajes personalizados por tipo de fallo al obtener el documento. */
+  fileIssueMessages?: Partial<Record<FileIssue, string>>;
 };
 
 /**
@@ -43,20 +46,50 @@ function DocumentViewer({
   sidePanel,
   pdfProps,
   unsupportedFallback,
+  fileIssueMessages,
 }: DocumentViewerProps): React.ReactElement {
   const resolvedKind = kind ?? getPreviewKind(file, fileName);
 
   switch (resolvedKind) {
     case 'pdf':
-      return <PDFViewer file={file} height={height} sidePanel={sidePanel} {...pdfProps} />;
+      return (
+        <PDFViewer
+          file={file}
+          height={height}
+          sidePanel={sidePanel}
+          fileIssueMessages={fileIssueMessages}
+          {...pdfProps}
+        />
+      );
     case 'docx':
-      return <DocxViewer file={file} height={height} sidePanel={sidePanel} />;
+      return (
+        <DocxViewer
+          file={file}
+          height={height}
+          sidePanel={sidePanel}
+          fileIssueMessages={fileIssueMessages}
+        />
+      );
     case 'excel':
-      return <ExcelViewer file={file} height={height} sidePanel={sidePanel} />;
+      return (
+        <ExcelViewer
+          file={file}
+          height={height}
+          sidePanel={sidePanel}
+          fileIssueMessages={fileIssueMessages}
+        />
+      );
     case 'image':
       return <ImageViewer file={file} height={height} sidePanel={sidePanel} />;
     case 'text':
-      return <TextViewer file={file} height={height} sidePanel={sidePanel} />;
+      return (
+        <TextViewer
+          file={file}
+          height={height}
+          sidePanel={sidePanel}
+          fileIssueMessages={fileIssueMessages}
+        />
+      );
     default:
       if (unsupportedFallback) return <>{unsupportedFallback}</>;
 
