@@ -1,6 +1,6 @@
 {
   "name": "@tsepulvedacaroca01/frontend-guardrails",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Zero-dependency Node.js CLI and programmatic guardrails for React/Next.js codebases (colors, performance, assets, navigation back links, E2E sharding).",
   "license": "MIT",
   "type": "module",

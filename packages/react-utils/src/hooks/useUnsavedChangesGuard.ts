@@ -1,6 +1,6 @@
 'use client';
 
-import Router from 'next/router';
+import Router from 'next/router.js';
 import React from 'react';
 
 const DEFAULT_MESSAGE = 'Tienes cambios sin guardar. ¿Quieres salir de todos modos?';

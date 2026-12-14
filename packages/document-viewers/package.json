@@ -1,6 +1,6 @@
 {
   "name": "@tsepulvedacaroca01/document-viewers",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Lazy-loaded, SSR-safe React + Material UI v9 document previewers for PDF, DOCX, XLSX/CSV, images, and plain text.",
   "license": "MIT",
   "type": "module",

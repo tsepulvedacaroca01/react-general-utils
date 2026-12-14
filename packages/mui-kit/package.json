@@ -1,6 +1,6 @@
 {
   "name": "@tsepulvedacaroca01/mui-kit",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Domain-agnostic Material UI v9 UI kit: accessible theming, color-mode persistence, Framer Motion primitives, Formik inputs, advanced tables, Kanban board, skeletons, and lazy SweetAlert2 helpers.",
   "license": "MIT",
   "type": "module",
